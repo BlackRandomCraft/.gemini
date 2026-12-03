@@ -5,6 +5,7 @@
 !/.gitignore
 !/.gitmodules
 !/GEMINI.md
+!/README.md
 !/config/
 
 # Inside config/, ignore everything except skills/, vendor/, and skills.json
