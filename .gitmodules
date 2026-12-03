@@ -1,3 +1,18 @@
 [submodule "config/skills/naming"]
 	path = config/skills/naming
 	url = https://github.com/glacierphonk/naming.git
+[submodule "config/vendor/no-ai-slop"]
+	path = config/vendor/no-ai-slop
+	url = https://github.com/petergyang/no-ai-slop.git
+[submodule "config/vendor/security-audit-skill"]
+	path = config/vendor/security-audit-skill
+	url = https://github.com/cloudflare/security-audit-skill.git
+[submodule "config/vendor/ponytail"]
+	path = config/vendor/ponytail
+	url = https://github.com/DietrichGebert/ponytail.git
+[submodule "config/vendor/anthropics-skills"]
+	path = config/vendor/anthropics-skills
+	url = https://github.com/anthropics/skills.git
+[submodule "config/skills/humanizer"]
+	path = config/skills/humanizer
+	url = https://github.com/blader/humanizer.git

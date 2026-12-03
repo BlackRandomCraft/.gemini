@@ -1,0 +1,28 @@
+{
+  "entries": [
+    {
+      "path": "vendor/no-ai-slop/skills"
+    },
+    {
+      "path": "vendor/security-audit-skill/skills"
+    },
+    {
+      "path": "vendor/ponytail/skills",
+      "include_only": [
+        "ponytail",
+        "ponytail-audit",
+        "ponytail-debt",
+        "ponytail-gain",
+        "ponytail-help",
+        "ponytail-review"
+      ]
+    },
+    {
+      "path": "vendor/anthropics-skills/skills",
+      "include_only": [
+        "skill-creator",
+        "frontend-design"
+      ]
+    }
+  ]
+}

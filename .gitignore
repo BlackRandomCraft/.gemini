@@ -7,9 +7,11 @@
 !/GEMINI.md
 !/config/
 
-# Inside config/, ignore everything except skills/
+# Inside config/, ignore everything except skills/, vendor/, and skills.json
 /config/*
 !/config/skills/
+!/config/vendor/
+!/config/skills.json
 
 # Common OS/editor/Python junk inside tracked directories
 .DS_Store
