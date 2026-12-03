@@ -23,6 +23,9 @@
         "skill-creator",
         "frontend-design"
       ]
+    },
+    {
+      "path": "vendor/i-have-adhd/skills"
     }
   ]
 }

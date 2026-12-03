@@ -16,3 +16,6 @@
 [submodule "config/skills/humanizer"]
 	path = config/skills/humanizer
 	url = https://github.com/blader/humanizer.git
+[submodule "config/vendor/i-have-adhd"]
+	path = config/vendor/i-have-adhd
+	url = https://github.com/ayghri/i-have-adhd.git

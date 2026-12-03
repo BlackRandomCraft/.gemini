@@ -28,6 +28,7 @@
 | `skill-creator`, `frontend-design` | [anthropics/skills](https://github.com/anthropics/skills) | Submodule: `config/vendor/anthropics-skills` (`skills.json`, `include_only`) | Создание/оценка скиллов и дизайн интерфейсов |
 | `seo-optimization` | [Hack23/homepage](https://github.com/Hack23/homepage/blob/master/.github/skills/quality/seo-optimization/SKILL.md) | Файл: `config/skills/seo-optimization/SKILL.md` *(репо ~829 МБ)* | Техническое SEO, Schema.org, hreflang |
 | `turnstile-spin` | Cloudflare ([developers.cloudflare.com/turnstile/spin](https://developers.cloudflare.com/turnstile/spin)) | Файл: `config/skills/turnstile-spin/SKILL.md` | Интеграция Cloudflare Turnstile в проект |
+| `i-have-adhd` | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | Submodule: `config/vendor/i-have-adhd` (`skills.json`) | Структурирование ответов ИИ для читателей с СДВГ (без воды, шаг за шагом) |
 
 > [!NOTE]
 > В `config/skills.json` используются относительные пути от `config/` (например, `vendor/ponytail/skills`), чтобы конфигурация одинаково работала на Windows, macOS и Linux.

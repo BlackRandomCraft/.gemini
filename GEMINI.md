@@ -63,3 +63,14 @@ ALWAYS prefer MCP graph tools over grep/glob/file-search for code discovery.
 - Before starting a complex or multi-part task, evaluate whether it can be cleanly decomposed into independent subtasks (e.g., separate modules/components, parallel codebase research, frontend vs. backend, or isolated test runs).
 - Whenever a task can be effectively split, proactively divide the work and delegate independent parts to subagents instead of executing everything sequentially in a single context.
 
+## Antigravity Config Backup & Skill Management (`~/.gemini`)
+- User-level Antigravity rules (`~/.gemini/GEMINI.md`) and skills (`~/.gemini/config/skills/`, `~/.gemini/config/vendor/`, `~/.gemini/config/skills.json`) are backed up and synced via a Git repository at `~/.gemini`.
+- **Allowlist Discipline:** `~/.gemini/.gitignore` ignores everything by default. **Never** track or unignore credentials, local state, or caches (`oauth_creds.json`, `google_accounts.json`, `mcp_oauth_tokens.json`, `config.json`, `mcp_config.json`, `antigravity/`).
+- **Adding New Skills:**
+  - **Single-skill repo** (`SKILL.md` at repo root): add as a Git submodule at `~/.gemini/config/skills/<skill-name>`.
+  - **Multi-skill repo** (`skills/<name>/SKILL.md`): add as a Git submodule at `~/.gemini/config/vendor/<repo-name>` and register it in `~/.gemini/config/skills.json` using a path relative to `config/` (e.g. `"vendor/<repo-name>/skills"`), using `include_only` when only a subset of skills is wanted.
+  - **Oversized unrelated repo** (e.g. a full website/product repo for a single `SKILL.md`): copy only the skill files into `~/.gemini/config/skills/<skill-name>/` instead of adding a huge submodule.
+  - **Local custom skill:** create it under `~/.gemini/config/skills/<skill-name>/`.
+- **Sync & Documentation:** After installing, updating, or removing skills, update `~/.gemini/README.md` (crediting the upstream author/repo) and stage the changes (`git -C ~/.gemini add ...`) for a signed commit.
+
+
