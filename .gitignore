@@ -1,0 +1,18 @@
+# Ignore everything in ~/.gemini by default (credentials, cache, logs, DBs, local state)
+/*
+
+# Allowlist at root
+!/.gitignore
+!/.gitmodules
+!/GEMINI.md
+!/config/
+
+# Inside config/, ignore everything except skills/
+/config/*
+!/config/skills/
+
+# Common OS/editor/Python junk inside tracked directories
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

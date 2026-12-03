@@ -1,0 +1,3 @@
+[submodule "config/skills/naming"]
+	path = config/skills/naming
+	url = https://github.com/glacierphonk/naming.git
