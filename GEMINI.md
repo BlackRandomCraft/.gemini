@@ -23,7 +23,7 @@ ALWAYS prefer MCP graph tools over grep/glob/file-search for code discovery.
 ### When to fall back to grep/glob
 - Searching for string literals, error messages, config values
 - Searching non-code files (Dockerfiles, shell scripts, configs)
-- When MCP tools return insufficient results after confirming the repository is indexed
+- When MCP tools return insufficient results
 
 ### Examples
 - Find a handler: `search_graph(name_pattern=".*OrderHandler.*")`
@@ -32,16 +32,20 @@ ALWAYS prefer MCP graph tools over grep/glob/file-search for code discovery.
 
 ### Session resets and subagents
 - At session start or after compaction, confirm the nearest graph project and generation with `list_projects` or `index_status`, then choose Scout, Verify, or Auditor.
-- If the current workspace/repository is not in `list_projects` (has no index yet), call `index_repository` on the project root first before falling back to grep/glob (for large repositories, pass `async: true` and poll with `status: true` until `succeeded`).
 - The graph project is the `list_projects` entry whose `root_path` contains your working directory; pass its `name` (or the absolute directory itself) as `project`, never a repo or folder name.
 - Before spawning a subagent, query the graph and coverage in the parent. Pass the tier, project, generation/freshness, bounded scope, queries and pagination state, qualified symbols, paths, call-chain findings, coverage evidence with ranges/reasons, source fallback already performed, and unresolved questions in the delegated task context.
 - Do not assume subagents inherit MCP access or the parent conversation. If a child lacks MCP tools, it must not call or claim MCP access. It should use the supplied evidence and read/grep exact source, especially every reported missed-coverage range.
 <!-- codebase-memory-mcp:end -->
 
+## Codebase Memory (Local Rules)
+- **Scope:** Apply the `codebase-memory-mcp` session checks and graph-first workflow only when working inside a software project/codebase (skip for pure Q&A, non-code folders, or standalone config edits).
+- **Indexing & Fallback:** Confirm the repository is indexed before concluding MCP results are insufficient. If the active project/workspace is not in `list_projects`, call `index_repository(repo_path=...)` first before falling back to `grep`/`glob`; for large repositories, pass `async: true` and poll with `index_repository(repo_path=..., status: true)` (passing the same `repo_path` and `name`, if set) until `succeeded`.
+- **Additional Tools:** Prefer `search_code` for text/literal search inside indexed repos and `get_file_outline` for single-file structure before raw `grep`/`read_file`.
+
 ## Git Workflow (Branches, Commits & Amends)
 - **Branch Management:**
   - Applies when working in a project/workspace and the task involves modifying or creating project files (or git operations):
-    - If there is **no** local `.git` repository in the project/workspace, before making file edits, offer to initialize a git repository (`git init`) first or confirm proceeding without git. (Skip this for pure Q&A or global config edits outside a project.)
+    - If there is **no** local `.git` repository in the project/workspace, before making file edits, offer to initialize a git repository (`git init`) first or confirm proceeding without git. (Skip this for pure Q&A, global config edits outside a project, or temporary `scratch` directories.)
     - If there **is** a local `.git` repository, inspect the current branch (`git branch --show-current`) before making any file edits or commits:
       - If the current branch clearly fits the task (e.g. a matching feature or bugfix branch), proceed with it directly without asking.
       - If the current branch is a base/default branch (`main`, `master`, `dev`, `develop`, etc.), seems unrelated, or if there is any doubt, stop before editing files or committing and explicitly ask the user whether to proceed in `<branch_name>` or create a new branch (and from which base branch).
@@ -53,7 +57,7 @@ ALWAYS prefer MCP graph tools over grep/glob/file-search for code discovery.
   - Never bypass or disable commit signing (never pass `--no-gpg-sign`, `-c commit.gpgsign=false`, or similar workarounds).
   - If GPG/PGP signing fails (e.g., passphrase prompt, `pinentry`/TTY issue, or sandbox restriction), **do not** create an unsigned commit. Stop, inform the user about the signing error, and ask them to unlock the key, grant necessary execution permissions, or run the `git commit` command themselves.
 - **Amending & Squashing:**
-  - When fixing a bug, layout issue, or addressing user feedback regarding the previous step, fold the changes into the previous commit using `git commit --amend` to keep history clean and avoid clutter (e.g., "fix", "fix2").
+  - When fixing a bug, layout issue, or addressing user feedback regarding the previous step, fold the changes into the previous commit using `git commit --amend` **only if** that commit is an unpushed local commit created in the current task (never amend pushed or pre-existing commits).
   - Upon completing the entire task, offer to squash intermediate commits into a single clean commit if multiple commits accumulated.
 - **Safety:** Never execute `git push` without an explicit request from the user.
 
@@ -63,7 +67,7 @@ ALWAYS prefer MCP graph tools over grep/glob/file-search for code discovery.
 
 ## Task Execution & Subagent Delegation
 - Before starting a complex or multi-part task, evaluate whether it can be cleanly decomposed into independent subtasks (e.g., separate modules/components, parallel codebase research, frontend vs. backend, or isolated test runs).
-- Whenever a task can be effectively split, proactively divide the work and delegate independent parts to subagents instead of executing everything sequentially in a single context.
+- Delegate to subagents only for non-trivial, large, or genuinely parallelizable subtasks; handle small, targeted lookups or 1–3 file edits directly in the main context to avoid unnecessary overhead.
 
 ## Antigravity Config Backup & Skill Management (`~/.gemini`)
 - User-level Antigravity rules (`~/.gemini/GEMINI.md`) and skills (`~/.gemini/config/skills/`, `~/.gemini/config/vendor/`, `~/.gemini/config/skills.json`) are backed up and synced via a Git repository at `~/.gemini`.
@@ -73,6 +77,6 @@ ALWAYS prefer MCP graph tools over grep/glob/file-search for code discovery.
   - **Multi-skill repo** (`skills/<name>/SKILL.md`): add as a Git submodule at `~/.gemini/config/vendor/<repo-name>` and register it in `~/.gemini/config/skills.json` using a path relative to `config/` (e.g. `"vendor/<repo-name>/skills"`), using `include_only` when only a subset of skills is wanted.
   - **Oversized unrelated repo** (e.g. a full website/product repo for a single `SKILL.md`): copy only the skill files into `~/.gemini/config/skills/<skill-name>/` instead of adding a huge submodule.
   - **Local custom skill:** create it under `~/.gemini/config/skills/<skill-name>/`.
-- **Sync & Documentation:** After installing, updating, or removing skills, update `~/.gemini/README.md` (crediting the upstream author/repo) and stage the changes (`git -C ~/.gemini add ...`) for a signed commit.
+- **Sync & Documentation:** After installing, updating, or removing skills, update `~/.gemini/README.md` (crediting the upstream author/repo) and stage the changes (`git -C $HOME/.gemini add ...`) for a signed commit.
 
 
