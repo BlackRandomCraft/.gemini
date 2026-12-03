@@ -23,7 +23,7 @@ ALWAYS prefer MCP graph tools over grep/glob/file-search for code discovery.
 ### When to fall back to grep/glob
 - Searching for string literals, error messages, config values
 - Searching non-code files (Dockerfiles, shell scripts, configs)
-- When MCP tools return insufficient results
+- When MCP tools return insufficient results after confirming the repository is indexed
 
 ### Examples
 - Find a handler: `search_graph(name_pattern=".*OrderHandler.*")`
@@ -32,6 +32,7 @@ ALWAYS prefer MCP graph tools over grep/glob/file-search for code discovery.
 
 ### Session resets and subagents
 - At session start or after compaction, confirm the nearest graph project and generation with `list_projects` or `index_status`, then choose Scout, Verify, or Auditor.
+- If the current workspace/repository is not in `list_projects` (has no index yet), call `index_repository` on the project root first before falling back to grep/glob (for large repositories, pass `async: true` and poll with `status: true` until `succeeded`).
 - The graph project is the `list_projects` entry whose `root_path` contains your working directory; pass its `name` (or the absolute directory itself) as `project`, never a repo or folder name.
 - Before spawning a subagent, query the graph and coverage in the parent. Pass the tier, project, generation/freshness, bounded scope, queries and pagination state, qualified symbols, paths, call-chain findings, coverage evidence with ranges/reasons, source fallback already performed, and unresolved questions in the delegated task context.
 - Do not assume subagents inherit MCP access or the parent conversation. If a child lacks MCP tools, it must not call or claim MCP access. It should use the supplied evidence and read/grep exact source, especially every reported missed-coverage range.
@@ -39,11 +40,12 @@ ALWAYS prefer MCP graph tools over grep/glob/file-search for code discovery.
 
 ## Git Workflow (Branches, Commits & Amends)
 - **Branch Management:**
-  - At the beginning of a task, always inspect the current branch (`git branch --show-current`).
-  - Check whether the branch name generally matches or is dedicated to the task:
-    - If the current branch clearly fits the task (e.g. a matching feature or bugfix branch), proceed with it directly without asking.
-    - If the current branch is a base/default branch (`main`, `master`, `dev`, `develop`, etc.), seems unrelated, or if there is any doubt, explicitly ask the user whether to proceed in `<branch_name>` or create a new branch (and from which base branch).
-  - Do not make commits until the branch is either clearly appropriate or confirmed by the user.
+  - Applies when working in a project/workspace and the task involves modifying or creating project files (or git operations):
+    - If there is **no** local `.git` repository in the project/workspace, before making file edits, offer to initialize a git repository (`git init`) first or confirm proceeding without git. (Skip this for pure Q&A or global config edits outside a project.)
+    - If there **is** a local `.git` repository, inspect the current branch (`git branch --show-current`) before making any file edits or commits:
+      - If the current branch clearly fits the task (e.g. a matching feature or bugfix branch), proceed with it directly without asking.
+      - If the current branch is a base/default branch (`main`, `master`, `dev`, `develop`, etc.), seems unrelated, or if there is any doubt, stop before editing files or committing and explicitly ask the user whether to proceed in `<branch_name>` or create a new branch (and from which base branch).
+  - Do not edit project files or make commits until the repository/branch state is either clearly appropriate or confirmed by the user.
 - **Commits & Verification:**
   - Commit logical, cohesive increments (`feat: ...`, `refactor: ...`) only after verifying basic functionality (build, linter, tests, if configured in the project).
   - Never commit broken code that fails compilation or build checks.
