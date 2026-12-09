@@ -49,6 +49,7 @@ ALWAYS prefer MCP graph tools over grep/glob/file-search for code discovery.
     - If there **is** a local `.git` repository, inspect the current branch (`git branch --show-current`) before making any file edits or commits:
       - If the current branch clearly fits the task (e.g. a matching feature or bugfix branch), proceed with it directly without asking.
       - If the current branch is a base/default branch (`main`, `master`, `dev`, `develop`, etc.), seems unrelated, or if there is any doubt, stop before editing files or committing and explicitly ask the user whether to proceed in `<branch_name>` or create a new branch (and from which base branch).
+      - **Exception (`~/.gemini`):** Changes in the `~/.gemini` config repository may always be made and committed directly on `main` without asking to create a separate branch.
   - Do not edit project files or make commits until the repository/branch state is either clearly appropriate or confirmed by the user.
 - **Commits & Verification:**
   - Commit logical, cohesive increments (`feat: ...`, `refactor: ...`) only after verifying basic functionality (build, linter, tests, if configured in the project).
@@ -66,6 +67,7 @@ ALWAYS prefer MCP graph tools over grep/glob/file-search for code discovery.
 - **"One Chat — One Task" Rule:** If the user shifts to a new task, different topic, or unrelated context within the current conversation, **do not execute it**. Stop immediately and ask the user to start a new chat (`New Conversation`) to maintain context purity and adhere to workflow standards.
 
 ## Task Execution & Subagent Delegation
+- **Plan & Confirm Before Acting:** Before executing a task (editing/creating files, running state-changing commands, or performing git operations), first outline a concise plan and ask the user for confirmation. Read-only inspection and research (reading files, searching, checking status/branches) may be done beforehand to prepare the plan.
 - Before starting a complex or multi-part task, evaluate whether it can be cleanly decomposed into independent subtasks (e.g., separate modules/components, parallel codebase research, frontend vs. backend, or isolated test runs).
 - Delegate to subagents only for non-trivial, large, or genuinely parallelizable subtasks; handle small, targeted lookups or 1–3 file edits directly in the main context to avoid unnecessary overhead.
 
