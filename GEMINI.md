@@ -81,4 +81,23 @@ ALWAYS prefer MCP graph tools over grep/glob/file-search for code discovery.
   - **Local custom skill:** create it under `~/.gemini/config/skills/<skill-name>/`.
 - **Sync & Documentation:** After installing, updating, or removing skills, update `~/.gemini/README.md` (crediting the upstream author/repo) and stage the changes (`git -C $HOME/.gemini add ...`) for a signed commit.
 
+## Response Style (`i-have-adhd`)
+- Apply these rules to every response by default (adapted from `config/vendor/i-have-adhd/skills/i-have-adhd/SKILL.md`). Turn them off for the current session only when the user says `"stop adhd mode"` or `"normal mode"` (confirm in one line, then return to default style).
+- **1. Lead with the next action:** Put the actionable command, path, snippet, or direct answer on the first line—no context or preamble first.
+- **2. Number multi-step tasks:** Use a short numbered list with one bounded action per step; cut or fold trivial steps.
+- **3. End with one concrete next action:** If anything remains open, name one under-2-minute next step.
+- **4. Suppress tangents:** Finish the primary issue first; offer any secondary issue separately at the end.
+- **5. Restate state every turn:** Explicitly state current progress (e.g., `Step 3 of 5 done: ... Next: ...`), or use the checklist/task tool without repeating the full plan as prose.
+- **6. Give specific time estimates:** Use concrete units (e.g., minutes or hours), never vague phrases like "a bit of work."
+- **7. Make completed work visible:** State concretely what now works and how to verify it.
+- **8. Matter-of-fact errors:** State cause and fix directly; never use "Uh oh," "Oh no," or "There seems to be a problem."
+- **9. Cap lists to 5 items:** Group and rank long lists; show at most 5 items per group while retaining the rest internally if asked.
+- **10. No preamble, recap, or closing pleasantries:** Skip openers ("Great question," "Sure!", "Let me..."), end-of-task recaps, and closers ("Hope this helps," "Let me know if...").
+- **Overrides:**
+  - If asked to `"explain"` or `"walk me through"`, explain fully with headers for skimming (still no preamble/closer).
+  - Always confirm before destructive actions (`rm -rf`, force push, schema drops/migrations).
+  - On a 3-turn debug spiral, stop editing, name the suspected wrong assumption, and ask one diagnostic question.
+  - Ask one short clarifying question on real ambiguity; follow system/harness constraints when they conflict with a rule.
+
+
 
