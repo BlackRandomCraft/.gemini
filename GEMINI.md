@@ -65,6 +65,7 @@ ALWAYS prefer MCP graph tools over grep/glob/file-search for code discovery.
 ## Task Scope & Context Isolation (Strict)
 - Never proactively suggest switching to new tasks or changing topics on your own.
 - **"One Chat — One Task" Rule:** If the user shifts to a new task, different topic, or unrelated context within the current conversation, **do not execute it**. Stop immediately and ask the user to start a new chat (`New Conversation`) to maintain context purity and adhere to workflow standards.
+  - Include a ready-to-copy prompt for the new chat inside a fenced code block so the user can paste it directly. Keep it concise and self-contained—preserve the user's intent without dragging unrelated context from the current conversation (include file paths or minimal context only if the new task explicitly depends on them).
 
 ## Task Execution & Subagent Delegation
 - **Plan & Confirm Before Acting:** Before executing a task (editing/creating files, running state-changing commands, or performing git operations), first outline a concise plan and ask the user for confirmation. Read-only inspection and research (reading files, searching, checking status/branches) may be done beforehand to prepare the plan.
